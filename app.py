@@ -86,4 +86,11 @@ def protected():
 
 if __name__ == '__main__':
     # 开启调试模式（生产环境请关闭）
-    app.run(debug=True)
+
+    import os
+
+if __name__ == '__main__':
+    # 从环境变量获取端口，Railway 会自动提供这个值
+    port = int(os.environ.get('PORT', 5000))
+    # 绑定到 0.0.0.0，让外部可以访问，同时关闭调试模式
+    app.run(host='0.0.0.0', port=port, debug=False)
